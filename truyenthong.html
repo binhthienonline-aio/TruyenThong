@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>7266 | TRUYỀN THÔNG & CHỐT ĐƠN</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="7266 TT">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230066CC'/%3E%3Crect x='24' y='24' width='464' height='464' rx='76' fill='none' stroke='%23FFF200' stroke-width='22'/%3E%3Ctext x='256' y='255' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='172' fill='%23FFF200' text-anchor='middle'%3E7266%3C/text%3E%3Crect x='86' y='330' width='340' height='58' rx='12' fill='%23FFF200'/%3E%3Ctext x='256' y='370' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='32' fill='%23004B99' text-anchor='middle'%3ETRUY%E1%BB%80N TH%C3%94NG%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #060911;
+      color: #ffffff;
+    }
+    .card-high-contrast {
+      background: #111827;
+      border: 1.5px solid #334155;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #050811;
+      font-weight: 800;
+    }
+    .btn-gold:active { transform: scale(0.98); }
+    .field-error {
+      border-color: #f43f5e !important;
+      box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.35);
+    }
+  </style>
+</head>
+<body class="pb-14 antialiased">
+
+  <!-- HEADER TIÊU ĐỀ -->
+  <header class="sticky top-0 z-30 bg-[#0b1120]/95 backdrop-blur border-b-2 border-[#FFF200]/50 px-3 py-2.5">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-[#0066CC] border-2 border-[#FFF200] text-[#FFF200] flex items-center justify-center text-xs font-black tracking-tighter shadow">
+          7266
+        </div>
+        <div class="min-w-0">
+          <h1 id="hdrTitle" class="text-xs sm:text-base font-extrabold text-[#FFF200] tracking-tight truncate">7266 TRUYỀN THÔNG & CHỐT ĐƠN</h1>
+          <p id="hdrSubtitle" class="text-[10px] sm:text-xs text-slate-200 font-medium truncate">Chốt số hôm qua trước 20h00 hàng ngày</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openAdminModal()" title="Quản trị nội dung & cấu hình" class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-xs font-extrabold text-rose-200 border border-rose-400/70 shadow cursor-pointer flex items-center gap-1">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="hidden sm:inline">Admin</span>
+        </button>
+        <button type="button" onclick="openFeedbackModal()" title="Góp ý giúp web dễ dùng hơn" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-xs font-extrabold text-[#FFF200] border border-[#FFF200]/70 shadow cursor-pointer flex items-center gap-1">
+          <i class="fa-solid fa-comment-dots"></i>
+          <span>Góp ý</span>
+        </button>
+        <a href="#nhapLieuSection" class="px-2.5 py-1.5 rounded-xl bg-[#FFF200] text-[#003366] text-xs font-extrabold shadow cursor-pointer">
+          <i class="fa-solid fa-pen-to-square mr-0.5"></i> Nhập
+        </a>
+        <button type="button" onclick="refreshBoard(true)" title="Làm mới dữ liệu" class="px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-600 cursor-pointer">
+          <i class="fa-solid fa-rotate"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-2.5 pt-2.5 space-y-3">
+
+    <!-- BANNER CÂU NÓI ĐỘNG LỰC -->
+    <div onclick="nextQuote()" title="Chạm để đổi câu truyền cảm hứng khác" class="bg-gradient-to-r from-[#0066CC]/25 via-slate-900 to-amber-500/15 border border-[#FFF200]/40 rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer">
+      <i class="fa-solid fa-fire text-[#FFF200] text-sm shrink-0"></i>
+      <p id="dailyQuoteText" class="text-xs sm:text-sm font-bold text-amber-100 leading-snug italic">Đang tải dữ liệu siêu thị 7266...</p>
+    </div>
+
+    <!-- THANH CHỌN TÊN CHIẾN BINH & NGÀY TRÊN CÙNG ĐỂ ĐỊNH VỊ NHANH + MŨI TÊN HƯỚNG DẪN XUỐNG NHẬP -->
+    <section class="card-high-contrast rounded-2xl p-2.5 border-[#FFF200]/60 shadow-lg bg-gradient-to-r from-slate-900 via-[#0f172a] to-slate-900">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-xs font-extrabold text-[#FFF200] uppercase">
+          <i class="fa-solid fa-user-tag mr-1"></i> Chọn tên Chiến Binh & Ngày để xem hạng nhanh
+        </span>
+        <span id="todayBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-[#FFF200] text-[#003366]">Ngày --</span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <div class="col-span-2">
+          <select id="staffSelect" onchange="onStaffOrDayChange(); clearFieldErrors();" class="w-full bg-slate-950 border border-[#FFF200]/60 rounded-xl px-2.5 py-2 text-sm font-extrabold text-white focus:border-[#FFF200] focus:outline-none">
+            <option value="">-- Đang tải danh sách... --</option>
+          </select>
+        </div>
+        <div>
+          <select id="daySelect" onchange="onStaffOrDayChange(); clearFieldErrors();" class="w-full bg-slate-950 border border-[#FFF200]/60 rounded-xl px-2.5 py-2 text-sm font-extrabold text-[#FFF200] focus:border-[#FFF200] focus:outline-none">
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-2 pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+        <span id="myQuickRankHint" class="text-[11px] text-slate-300 font-semibold truncate">
+          Chọn tên của bạn để làm nổi bật vị trí trên các bảng xếp hạng
+        </span>
+        <a href="#nhapLieuSection" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFF200]/15 hover:bg-[#FFF200]/25 border border-[#FFF200]/60 text-[11px] font-extrabold text-[#FFF200]">
+          <span>Kéo xuống dưới cùng để nhập số liệu</span>
+          <i class="fa-solid fa-arrow-down animate-bounce"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- KHUNG 1: BẢNG VÀNG LŨY KẾ THÁNG + CỘT LEAD KIỂM SOÁT ĐIỀN ĐỦ 3 DÒNG -->
+    <section class="card-high-contrast rounded-2xl overflow-hidden">
+      <div class="px-3 py-2.5 bg-slate-900 border-b border-slate-700">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <h2 class="text-sm sm:text-base font-extrabold uppercase text-[#FFF200]">
+            <i class="fa-solid fa-trophy mr-1"></i> Bảng Vàng Chiến Binh Tháng
+          </h2>
+          <div class="flex items-center gap-2 text-xs font-extrabold">
+            <span class="text-sky-300">Khách hàng quan tâm: <span id="statTotalQT">0</span></span>
+            <span class="text-slate-500">|</span>
+            <span class="text-emerald-300">Khách hàng chốt: <span id="statTotalChot">0</span> (<span id="statRate">0%</span>)</span>
+          </div>
+        </div>
+        <div id="leadControlSummary" class="mt-1.5 pt-1.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-1 text-xs font-bold">
+        </div>
+      </div>
+
+      <div id="leaderboardList" class="divide-y divide-slate-800">
+        <div class="p-6 text-center text-xs text-slate-400">
+          <i class="fa-solid fa-spinner fa-spin mr-1 text-[#FFF200]"></i> Đang đồng bộ bảng xếp hạng từ máy chủ...
+        </div>
+      </div>
+    </section>
+
+    <!-- KHUNG 2: BẢNG ĐO LƯỜNG THEO TUẦN -->
+    <section class="card-high-contrast rounded-2xl overflow-hidden">
+      <div class="px-3 py-2.5 bg-slate-900 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-extrabold uppercase text-sky-300">
+          <i class="fa-solid fa-calendar-week mr-1.5"></i> Đo Lường Theo Tuần (Tuần 1 – Tuần 4)
+        </h2>
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span class="text-sky-300"><i class="fa-solid fa-square text-[10px] mr-1"></i>Khách hàng quan tâm</span>
+          <span class="text-slate-500">/</span>
+          <span class="text-emerald-300"><i class="fa-solid fa-square text-[10px] mr-1"></i>Khách hàng chốt</span>
+        </div>
+      </div>
+
+      <div id="weeklyMeasurementList" class="divide-y divide-slate-800"></div>
+    </section>
+
+    <!-- KHUNG 3 (DƯỚI CÙNG): NHẬP BÁO CÁO NHANH -->
+    <section id="nhapLieuSection" class="card-high-contrast rounded-2xl p-3 border-[#FFF200]/40 shadow-xl scroll-mt-16">
+      <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+        <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-[#FFF200]">
+          <i class="fa-solid fa-pen-to-square mr-1"></i> Nhập Kết Quả Ngày (Bắt buộc đủ 3 mục)
+        </h2>
+        <span id="selectedContextBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/50 text-sky-200">
+          Chưa chọn Chiến Binh • Ngày --
+        </span>
+      </div>
+
+      <div id="validationErrorBox" class="hidden mb-2.5 p-2.5 rounded-xl bg-rose-950/90 border border-rose-400 text-xs text-rose-100 space-y-1">
+        <p class="font-extrabold text-rose-300"><i class="fa-solid fa-circle-exclamation mr-1"></i>Vui lòng kiểm tra lại các mục sau:</p>
+        <ul id="validationErrorList" class="list-disc pl-4 space-y-0.5 font-semibold"></ul>
+      </div>
+
+      <form id="reportForm" novalidate onsubmit="handleSubmit(event)" class="space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <div id="boxQT" class="bg-slate-950 border border-sky-500/40 rounded-xl p-2">
+            <div class="flex items-center justify-between gap-1.5 mb-1">
+              <label id="lblInput1" for="inputQT" class="text-xs font-extrabold text-sky-300 leading-tight">1. Khách hàng quan tâm <span class="text-rose-400">*</span></label>
+              <input type="number" id="inputQT" min="0" max="999" step="1" inputmode="numeric" placeholder="0" oninput="clearFieldErrors()"
+                class="w-16 shrink-0 bg-slate-900 border border-sky-400/60 rounded-lg py-1 text-lg font-black text-sky-300 text-center placeholder-slate-500 focus:border-sky-300 focus:outline-none">
+            </div>
+            <p id="descInput1" class="text-[11px] text-slate-200 leading-tight">
+              Bao gồm LIKE, COMMENT trên bài đăng/video/livestream từ khách hàng mới, bạn bè, người quen, khách cũ...
+            </p>
+          </div>
+
+          <div id="boxChot" class="bg-slate-950 border border-emerald-500/40 rounded-xl p-2">
+            <div class="flex items-center justify-between gap-1.5 mb-1">
+              <label id="lblInput2" for="inputChot" class="text-xs font-extrabold text-emerald-300 leading-tight">2. Khách hàng chốt đơn <span class="text-rose-400">*</span></label>
+              <input type="number" id="inputChot" min="0" max="999" step="1" inputmode="numeric" placeholder="0" oninput="clearFieldErrors()"
+                class="w-16 shrink-0 bg-slate-900 border border-emerald-400/60 rounded-lg py-1 text-lg font-black text-emerald-300 text-center placeholder-slate-500 focus:border-emerald-300 focus:outline-none">
+            </div>
+            <p id="descInput2" class="text-[11px] text-slate-200 leading-tight">
+              TƯ VẤN THÀNH CÔNG - KHÁCH HÀNG MUA HÀNG (Nhập số 0 nếu chưa có)
+            </p>
+          </div>
+        </div>
+
+        <div id="boxProd" class="bg-slate-950 border border-amber-500/40 rounded-xl p-2">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label id="lblInput3" for="inputProd" class="text-xs font-extrabold text-amber-300 shrink-0">3. Sản phẩm chốt được <span class="text-rose-400">*</span>:</label>
+            <input type="text" id="inputProd" placeholder="Nhập tên sản phẩm hoặc bấm nút KHÔNG bên dưới" oninput="clearFieldErrors()"
+              class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-bold text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none">
+          </div>
+          <div id="prodQuickButtons" class="flex flex-wrap gap-1 mt-1.5"></div>
+        </div>
+
+        <button type="submit" class="w-full btn-gold py-2.5 rounded-xl text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>GỬI & CẬP NHẬT SỐ LIỆU</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- KHUNG 4 (CUỐI TRANG): LINK & BẢNG TRA CỨU LỊCH SỬ CÁC NGÀY ĐÃ NHẬP ĐỂ CHỈNH SỬA -->
+    <section class="card-high-contrast rounded-2xl p-3 border-sky-500/40 bg-slate-900/90 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-xs sm:text-sm font-extrabold uppercase text-sky-300">
+            <i class="fa-solid fa-clock-rotate-left mr-1.5"></i> Tra Cứu & Chỉnh Sửa Lịch Sử Các Ngày Đã Nhập
+          </h3>
+          <p class="text-[11px] text-slate-300 mt-0.5">
+            Xem lại chi tiết từng ngày trong tháng để kiểm tra ngày thiếu hoặc bấm sửa trực tiếp số liệu.
+          </p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openHistoryModal()" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold shadow cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-table-list"></i>
+            <span>Xem Bảng Lịch Sử Các Ngày</span>
+          </button>
+          <a id="directSheetLink" href="#" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-emerald-300 flex items-center gap-1">
+            <i class="fa-solid fa-file-excel"></i>
+            <span>Mở Sheet Gốc</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // KẾT NỐI API GOOGLE APPS SCRIPT (CHẠY ĐỘC LẬP TRÊN GITHUB / NETLIFY)
+    // =========================================================================
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycby2oqv1AVZP5wWV16h5LSua4MPFYN88Mip1otwedgUXV4Oerho56jbx2qMF_-yGyAa/exec";
+
+    let APP_DATA = {
+      staffList: [],
+      leaderboard: [],
+      weeklyList: [],
+      todayDay: new Date().getDate(),
+      daysInMonth: 31,
+      requiredDay: 0,
+      isAfter20: false,
+      sheetUrl: "",
+      uiConfig: {
+        title: "7266 TRUYỀN THÔNG & CHỐT ĐƠN",
+        subtitle: "Chốt số hôm qua trước 20h00 hàng ngày",
+        deadlineHour: 20,
+        quotes: [
+          "“Năng nhặt chặt bị – Mỗi ngày một khách hàng quan tâm, cuối tháng bội thu đơn lớn!”",
+          "“Kỷ luật hôm nay tạo nên thu nhập rực rỡ ngày mai – Đừng quên chốt số trước 20h00!”"
+        ],
+        quickProducts: [
+          "KHÔNG", "Điện thoại", "Laptop", "Tablet", "RO", "Hút bụi",
+          "Gia dụng", "DCNB", "Phụ kiện", "Tivi", "Loa kéo",
+          "Tủ lạnh", "Máy giặt", "Máy lạnh", "Máy nước nóng"
+        ],
+        label1: "1. Khách hàng quan tâm",
+        desc1: "Bao gồm LIKE, COMMENT trên bài đăng/video/livestream từ khách hàng mới, bạn bè, người quen, khách cũ...",
+        label2: "2. Khách hàng chốt đơn",
+        desc2: "TƯ VẤN THÀNH CÔNG - KHÁCH HÀNG MUA HÀNG (Nhập số 0 nếu chưa có)",
+        label3: "3. Sản phẩm chốt được"
+      }
+    };
+
+    let currentQuoteIdx = 0;
+    let ADMIN_PASS_SESSION = sessionStorage.getItem('7266_admin_pass') || '';
+
+    async function callApiGet(action) {
+      const url = `${GAS_API_URL}?action=${encodeURIComponent(action)}&_t=${Date.now()}`;
+      const res = await fetch(url, { method: 'GET' });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message || 'Lỗi tải dữ liệu từ máy chủ');
+      return json.data;
+    }
+
+    async function callApiPost(payload) {
+      const res = await fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message || 'Lỗi xử lý yêu cầu');
+      return json;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initDaySelectOnly();
+      applyUiConfig();
+      refreshBoard(false);
+    });
+
+    function initDaySelectOnly() {
+      const today = new Date().getDate();
+      document.getElementById('todayBadge').textContent = `Hôm nay: Ngày ${today}`;
+      let daysHtml = '';
+      for (let d = 1; d <= 31; d++) {
+        daysHtml += `<option value="${d}" ${d === today ? 'selected' : ''}>Ngày ${d}</option>`;
+      }
+      document.getElementById('daySelect').innerHTML = daysHtml;
+    }
+
+    function applyUiConfig() {
+      const cfg = APP_DATA.uiConfig || {};
+      if (cfg.title) {
+        document.title = cfg.title;
+        document.getElementById('hdrTitle').textContent = cfg.title;
+      }
+      if (cfg.subtitle) document.getElementById('hdrSubtitle').textContent = cfg.subtitle;
+      if (cfg.label1) document.getElementById('lblInput1').innerHTML = `${cfg.label1} <span class="text-rose-400">*</span>`;
+      if (cfg.desc1) document.getElementById('descInput1').textContent = cfg.desc1;
+      if (cfg.label2) document.getElementById('lblInput2').innerHTML = `${cfg.label2} <span class="text-rose-400">*</span>`;
+      if (cfg.desc2) document.getElementById('descInput2').textContent = cfg.desc2;
+      if (cfg.label3) document.getElementById('lblInput3').innerHTML = `${cfg.label3} <span class="text-rose-400">*</span>:`;
+
+      const quotes = (cfg.quotes && cfg.quotes.length) ? cfg.quotes : ["“Tiến lên Chiến Binh 7266!”"];
+      currentQuoteIdx = Math.floor(Math.random() * quotes.length);
+      document.getElementById('dailyQuoteText').textContent = quotes[currentQuoteIdx];
+
+      const prods = (cfg.quickProducts && cfg.quickProducts.length) ? cfg.quickProducts : ['KHÔNG'];
+      const box = document.getElementById('prodQuickButtons');
+      box.innerHTML = prods.map(item => {
+        if (item.toUpperCase() === 'KHÔNG') {
+          return `<button type="button" onclick="setNoProd()" class="px-2.5 py-0.5 rounded bg-rose-500/25 hover:bg-rose-500/40 text-[11px] font-extrabold text-rose-200 border border-rose-400/70 cursor-pointer">KHÔNG</button>`;
+        }
+        return `<button type="button" onclick="appendProd('${item.replace(/'/g, "\'")}')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-white border border-slate-600 cursor-pointer">+ ${item}</button>`;
+      }).join('');
+    }
+
+    function nextQuote() {
+      const quotes = (APP_DATA.uiConfig && APP_DATA.uiConfig.quotes) || ["“Tiến lên Chiến Binh 7266!”"];
+      currentQuoteIdx = (currentQuoteIdx + 1) % quotes.length;
+      document.getElementById('dailyQuoteText').textContent = quotes[currentQuoteIdx];
+    }
+
+    function initDropdowns() {
+      const staffSelect = document.getElementById('staffSelect');
+      const daySelect = document.getElementById('daySelect');
+      const savedName = localStorage.getItem('7266_my_name') || '';
+
+      staffSelect.innerHTML = `<option value="">-- Chọn tên Chiến Binh --</option>` + 
+        (APP_DATA.staffList || []).map(name => 
+          `<option value="${name}" ${name === savedName ? 'selected' : ''}>${name}</option>`
+        ).join('');
+
+      const today = APP_DATA.todayDay || new Date().getDate();
+      document.getElementById('todayBadge').textContent = `Hôm nay: Ngày ${today}`;
+      
+      let daysHtml = '';
+      for (let d = 1; d <= 31; d++) {
+        daysHtml += `<option value="${d}" ${d === today ? 'selected' : ''}>Ngày ${d}</option>`;
+      }
+      daySelect.innerHTML = daysHtml;
+    }
+
+    function setNoProd() {
+      clearFieldErrors();
+      document.getElementById('inputProd').value = 'KHÔNG';
+    }
+
+    function appendProd(prodName) {
+      clearFieldErrors();
+      const input = document.getElementById('inputProd');
+      const current = input.value.trim();
+      if (!current || current === '0' || current.toUpperCase() === 'KHÔNG') {
+        input.value = prodName;
+      } else {
+        input.value = current + ', ' + prodName;
+      }
+    }
+
+    function updateContextBadges() {
+      const name = document.getElementById('staffSelect').value.trim();
+      const day  = document.getElementById('daySelect').value.trim();
+      const ctxBadge = document.getElementById('selectedContextBadge');
+      const hintEl = document.getElementById('myQuickRankHint');
+
+      if (name) {
+        ctxBadge.textContent = `${name} • Ngày ${day}`;
+        const list = APP_DATA.leaderboard || [];
+        const rankIdx = list.findIndex(item => item.name === name);
+        if (rankIdx !== -1) {
+          const info = list[rankIdx];
+          hintEl.innerHTML = `Vị trí hiện tại của bạn: <span class="text-[#FFF200] font-extrabold">Hạng #${rankIdx + 1}</span> (${info.totalChot} Khách hàng chốt • ${info.totalQT} Khách hàng quan tâm)`;
+        }
+      } else {
+        ctxBadge.textContent = `Chưa chọn Chiến Binh • Ngày ${day}`;
+        hintEl.textContent = `Chọn tên của bạn để làm nổi bật vị trí trên các bảng xếp hạng`;
+      }
+    }
+
+    function onStaffOrDayChange() {
+      const name = document.getElementById('staffSelect').value;
+      if (name) localStorage.setItem('7266_my_name', name);
+      updateContextBadges();
+      renderAllBoards();
+    }
+
+    function clearAllInputs() {
+      document.getElementById('inputQT').value = '';
+      document.getElementById('inputChot').value = '';
+      document.getElementById('inputProd').value = '';
+      clearFieldErrors();
+    }
+
+    function clearFieldErrors() {
+      document.getElementById('validationErrorBox').classList.add('hidden');
+      ['staffSelect', 'daySelect', 'boxQT', 'boxChot', 'boxProd'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('field-error');
+      });
+    }
+
+    function renderAllBoards() {
+      renderLeaderboard();
+      renderWeeklyBoard();
+      updateContextBadges();
+    }
+
+    function renderLeaderboard() {
+      const list = APP_DATA.leaderboard || [];
+      let sumQT = 0, sumChot = 0;
+      let staffDoneCount = 0;
+
+      list.forEach(item => {
+        sumQT += item.totalQT;
+        sumChot += item.totalChot;
+        if ((item.missingDays || []).length === 0) staffDoneCount++;
+      });
+
+      document.getElementById('statTotalQT').textContent = sumQT;
+      document.getElementById('statTotalChot').textContent = sumChot;
+      const rate = sumQT > 0 ? Math.round((sumChot / sumQT) * 100) : 0;
+      document.getElementById('statRate').textContent = `${rate}%`;
+
+      const reqDay = Number(APP_DATA.requiredDay || 0);
+      const dlHour = (APP_DATA.uiConfig && APP_DATA.uiConfig.deadlineHour) || 20;
+      const deadlineLabel = APP_DATA.isAfter20
+        ? `Sau ${dlHour}h00 (Đủ 3 dòng đến Ngày ${reqDay} - Hôm nay)`
+        : `Trước ${dlHour}h00 (Đủ 3 dòng đến Ngày ${reqDay} - Hôm qua)`;
+
+      document.getElementById('leadControlSummary').innerHTML = `
+        <span class="text-slate-200"><i class="fa-solid fa-user-check text-[#FFF200] mr-1"></i>Lead soát số: <span class="text-emerald-300">${staffDoneCount}/${list.length} Chiến Binh đủ</span></span>
+        <span class="text-[11px] text-amber-200">${deadlineLabel}</span>
+      `;
+
+      const container = document.getElementById('leaderboardList');
+      const myName = document.getElementById('staffSelect').value;
+
+      container.innerHTML = list.map((item, idx) => {
+        let rankBadge = `<span class="w-5 h-5 shrink-0 rounded-full bg-slate-800 text-white text-[11px] font-extrabold flex items-center justify-center border border-slate-600">${idx + 1}</span>`;
+        if (idx === 0) rankBadge = `<span class="w-5 h-5 shrink-0 rounded-full bg-[#FFF200] text-[#003366] text-[11px] font-black flex items-center justify-center shadow"><i class="fa-solid fa-crown"></i></span>`;
+        if (idx === 1) rankBadge = `<span class="w-5 h-5 shrink-0 rounded-full bg-slate-200 text-slate-950 text-[11px] font-black flex items-center justify-center">2</span>`;
+        if (idx === 2) rankBadge = `<span class="w-5 h-5 shrink-0 rounded-full bg-amber-600 text-white text-[11px] font-black flex items-center justify-center">3</span>`;
+
+        const isMe = item.name === myName;
+        const rowBg = isMe ? 'bg-amber-500/20 border-l-4 border-[#FFF200]' : '';
+        const prodBadge = item.todayProd 
+          ? `<span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 text-[10px] text-amber-200 font-bold"><i class="fa-solid fa-gift mr-1"></i>${item.todayProd}</span>` 
+          : '';
+
+        const filled = Number(item.filledCount ?? 0);
+        const targetDays = Number(item.requiredDay ?? reqDay);
+        const missing = item.missingDays || [];
+        const isComplete = missing.length === 0;
+
+        const leadStatusBadge = isComplete
+          ? `<div class="px-1.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-center w-[50px] shrink-0">
+               <p class="text-[9px] font-bold text-emerald-200 leading-none mb-0.5">Đủ</p>
+               <p class="text-xs font-black text-emerald-300 leading-tight">${filled}/${targetDays}</p>
+             </div>`
+          : `<div title="Thiếu đủ 3 dòng ngày: ${missing.join(', ')}" class="px-1.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/60 text-center w-[50px] shrink-0">
+               <p class="text-[9px] font-bold text-rose-200 leading-none mb-0.5">Thiếu</p>
+               <p class="text-xs font-black text-rose-300 leading-tight">${filled}/${targetDays}</p>
+             </div>`;
+
+        return `
+          <div class="px-2.5 py-2 flex items-center justify-between gap-1.5 ${rowBg}">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              ${rankBadge}
+              <div class="min-w-0 flex-1">
+                <p class="text-[13px] sm:text-sm font-extrabold ${isMe ? 'text-[#FFF200]' : 'text-white'} leading-snug break-words">
+                  ${item.name} ${isMe ? '<span class="text-[11px] text-[#FFF200]">(Bạn)</span>' : ''}
+                </p>
+                <p class="text-[11px] text-slate-300 font-medium leading-tight">
+                  Hôm nay: <span class="text-sky-300 font-bold">${item.todayQT}</span> KH quan tâm • <span class="text-emerald-300 font-bold">${item.todayChot}</span> KH chốt
+                </p>
+                ${prodBadge}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1 shrink-0">
+              ${leadStatusBadge}
+              <div class="px-1.5 py-1 rounded-lg bg-slate-950 border border-sky-500/40 min-w-[54px] text-center">
+                <p class="text-[9px] font-bold text-sky-200 leading-none mb-0.5">KH quan tâm</p>
+                <p class="text-xs font-black text-sky-300 leading-tight">${item.totalQT}</p>
+              </div>
+              <div class="px-1.5 py-1 rounded-lg bg-slate-950 border border-emerald-500/40 min-w-[50px] text-center">
+                <p class="text-[9px] font-bold text-emerald-200 leading-none mb-0.5">KH chốt</p>
+                <p class="text-xs font-black text-emerald-300 leading-tight">${item.totalChot}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWeeklyBoard() {
+      const weeklyList = APP_DATA.weeklyList || [];
+      const container = document.getElementById('weeklyMeasurementList');
+      const myName = document.getElementById('staffSelect').value;
+
+      container.innerHTML = weeklyList.map(item => {
+        const isMe = item.name === myName;
+        const rowBg = isMe ? 'bg-amber-500/20 border-l-4 border-[#FFF200]' : '';
+        const weeks = item.weeks || [{qt:0,chot:0},{qt:0,chot:0},{qt:0,chot:0},{qt:0,chot:0}];
+
+        const weekCells = weeks.map((w, idx) => `
+          <div class="bg-slate-950 border border-slate-700/80 rounded-lg py-1.5 px-1 text-center">
+            <p class="text-xs font-bold text-slate-200 mb-0.5">Tuần ${idx + 1}</p>
+            <p class="text-sm sm:text-base font-black leading-tight">
+              <span class="text-sky-300">${w.qt}</span><span class="text-slate-500 mx-0.5">/</span><span class="text-emerald-300">${w.chot}</span>
+            </p>
+          </div>
+        `).join('');
+
+        return `
+          <div class="p-3 ${rowBg}">
+            <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+              <p class="text-sm sm:text-base font-extrabold ${isMe ? 'text-[#FFF200]' : 'text-white'}">
+                ${item.name} ${isMe ? '<span class="text-xs text-[#FFF200]">(Bạn)</span>' : ''}
+              </p>
+              <span class="text-xs font-bold text-slate-200">
+                Tổng: <span class="text-sky-300">${item.totalQT} KH quan tâm</span> • <span class="text-emerald-300">${item.totalChot} KH chốt</span>
+              </span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              ${weekCells}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function validateFormInputs() {
+      clearFieldErrors();
+      const errors = [];
+      let firstInvalidEl = null;
+
+      const name = document.getElementById('staffSelect').value.trim();
+      const day  = document.getElementById('daySelect').value.trim();
+      const qtStr   = document.getElementById('inputQT').value.trim();
+      const chotStr = document.getElementById('inputChot').value.trim();
+      const prodStr = document.getElementById('inputProd').value.trim();
+
+      if (!name) {
+        errors.push("<b>[Tên Chiến Binh ở trên cùng]</b>: Chưa chọn tên Chiến Binh thực hiện báo cáo.");
+        document.getElementById('staffSelect').classList.add('field-error');
+        if (!firstInvalidEl) firstInvalidEl = document.getElementById('staffSelect');
+      }
+
+      if (!day || Number(day) < 1 || Number(day) > 31) {
+        errors.push("<b>[Chọn Ngày ở trên cùng]</b>: Vui lòng chọn ngày báo cáo hợp lệ (1 – 31).");
+        document.getElementById('daySelect').classList.add('field-error');
+        if (!firstInvalidEl) firstInvalidEl = document.getElementById('daySelect');
+      }
+
+      const qtNum = Number(qtStr);
+      if (qtStr === '' || isNaN(qtNum) || qtNum < 0 || !Number.isInteger(qtNum)) {
+        errors.push("<b>[1. Khách hàng quan tâm]</b>: Không được để trống, phải nhập số nguyên từ 0 trở lên.");
+        document.getElementById('boxQT').classList.add('field-error');
+        if (!firstInvalidEl) firstInvalidEl = document.getElementById('inputQT');
+      }
+
+      const chotNum = Number(chotStr);
+      if (chotStr === '' || isNaN(chotNum) || chotNum < 0 || !Number.isInteger(chotNum)) {
+        errors.push("<b>[2. Khách hàng chốt đơn]</b>: Không được để trống, phải nhập số nguyên từ 0 trở lên.");
+        document.getElementById('boxChot').classList.add('field-error');
+        if (!firstInvalidEl) firstInvalidEl = document.getElementById('inputChot');
+      }
+
+      const isNoneProd = (prodStr === '0' || prodStr.toUpperCase() === 'KHÔNG');
+      if (prodStr === '') {
+        errors.push("<b>[3. Sản phẩm chốt được]</b>: Không được để trống (Chọn nhóm sản phẩm hoặc bấm nút KHÔNG nếu chưa chốt được đơn).");
+        document.getElementById('boxProd').classList.add('field-error');
+        if (!firstInvalidEl) firstInvalidEl = document.getElementById('inputProd');
+      } else if (!isNaN(chotNum) && chotNum > 0 && isNoneProd) {
+        errors.push("<b>[3. Sản phẩm chốt được]</b>: Bạn đã nhập Khách hàng chốt đơn > 0 nên bắt buộc ghi tên sản phẩm chốt được, không được chọn KHÔNG.");
+        document.getElementById('boxProd').classList.add('field-error');
+        if (!firstInvalidEl) firstInvalidEl = document.getElementById('inputProd');
+      }
+
+      if (errors.length > 0) {
+        const errBox = document.getElementById('validationErrorBox');
+        const errList = document.getElementById('validationErrorList');
+        errList.innerHTML = errors.map(msg => `<li>${msg}</li>`).join('');
+        errBox.classList.remove('hidden');
+        errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (firstInvalidEl) firstInvalidEl.focus();
+        return false;
+      }
+
+      return true;
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      if (!validateFormInputs()) return;
+
+      const name = document.getElementById('staffSelect').value.trim();
+      const day  = document.getElementById('daySelect').value.trim();
+      const qt   = document.getElementById('inputQT').value.trim();
+      const chot = document.getElementById('inputChot').value.trim();
+      const prod = document.getElementById('inputProd').value.trim();
+
+      Swal.fire({ title: 'Đang cập nhật số liệu...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#111827', color: '#fff' });
+
+      try {
+        const res = await callApiPost({
+          action: 'submitTT',
+          staffName: name,
+          dayNumber: day,
+          countQT: qt,
+          countChot: chot,
+          productText: prod
+        });
+        APP_DATA = res.data;
+        applyUiConfig();
+        renderAllBoards();
+        clearAllInputs();
+        Swal.fire({ icon: 'success', title: `Đã cập nhật đủ 3 mục Ngày ${day} cho Chiến Binh ${name}!`, timer: 1300, showConfirmButton: false, background: '#111827', color: '#fff' });
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Chưa lưu được số liệu', text: err.message, background: '#111827', color: '#fff' });
+      }
+    }
+
+    /* =========================================================================
+       BẢNG TRA CỨU LỊCH SỬ TỪNG NGÀY ĐÃ NHẬP & CHỈNH SỬA NHANH
+       ========================================================================= */
+    function buildHistoryRowsHtml(staffName) {
+      const list = APP_DATA.weeklyList || [];
+      const person = list.find(x => x.name === staffName) || list[0];
+      if (!person) return '<tr><td colspan="5" class="p-3 text-center text-slate-400">Chưa có dữ liệu</td></tr>';
+
+      const maxDay = Number(APP_DATA.todayDay || 31);
+      const reqDay = Number(APP_DATA.requiredDay || 0);
+      const hist = person.dailyHistory || {};
+      let rows = '';
+
+      for (let d = 1; d <= maxDay; d++) {
+        const rec = hist[d] || { qt: null, chot: null, prod: null, complete: false };
+        const isMissingRequired = (d <= reqDay && !rec.complete);
+        const rowCls = isMissingRequired ? 'bg-rose-950/50' : (rec.complete ? 'bg-slate-900/60' : '');
+
+        const qtDisplay   = rec.qt !== null ? `<span class="text-sky-300 font-extrabold">${rec.qt}</span>` : `<span class="text-rose-400 text-[11px] font-bold">Trống</span>`;
+        const chotDisplay = rec.chot !== null ? `<span class="text-emerald-300 font-extrabold">${rec.chot}</span>` : `<span class="text-rose-400 text-[11px] font-bold">Trống</span>`;
+        const prodDisplay = rec.prod !== null ? `<span class="text-amber-200 font-semibold">${rec.prod}</span>` : `<span class="text-rose-400 text-[11px] font-bold">Trống</span>`;
+
+        rows += `
+          <tr class="border-b border-slate-800 ${rowCls}">
+            <td class="py-1.5 px-2 font-extrabold text-white whitespace-nowrap">Ngày ${d}</td>
+            <td class="py-1.5 px-2 text-center">${qtDisplay}</td>
+            <td class="py-1.5 px-2 text-center">${chotDisplay}</td>
+            <td class="py-1.5 px-2 text-left max-w-[140px] break-words">${prodDisplay}</td>
+            <td class="py-1.5 px-2 text-right">
+              <button type="button" onclick="loadDayToEdit('${person.name}', ${d})" class="px-2 py-1 rounded bg-[#FFF200] text-[#003366] text-[11px] font-extrabold cursor-pointer">
+                Sửa
+              </button>
+            </td>
+          </tr>
+        `;
+      }
+      return rows;
+    }
+
+    function openHistoryModal() {
+      const list = APP_DATA.weeklyList || [];
+      if (!list.length) return;
+      const defaultName = document.getElementById('staffSelect').value || list[0].name;
+
+      const optionsHtml = list.map(s =>
+        `<option value="${s.name}" ${s.name === defaultName ? 'selected' : ''}>${s.name}</option>`
+      ).join('');
+
+      Swal.fire({
+        title: '<span class="text-sky-300 text-base sm:text-lg font-extrabold"><i class="fa-solid fa-table-list mr-1.5"></i>Lịch Sử Kết Quả Từng Ngày</span>',
+        html: `
+          <div class="text-left space-y-2.5 mt-1">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Chọn Chiến Binh cần xem lại lịch sử:</label>
+              <select id="histStaffSelect" onchange="onHistoryStaffChange()" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm font-extrabold text-[#FFF200] focus:outline-none">
+                ${optionsHtml}
+              </select>
+            </div>
+            <div class="max-h-72 overflow-y-auto rounded-xl border border-slate-700 bg-slate-950">
+              <table class="w-full text-xs">
+                <thead class="sticky top-0 bg-slate-800 text-slate-200 font-extrabold">
+                  <tr>
+                    <th class="py-2 px-2 text-left">Ngày</th>
+                    <th class="py-2 px-2 text-center">KH quan tâm</th>
+                    <th class="py-2 px-2 text-center">KH chốt</th>
+                    <th class="py-2 px-2 text-left">Sản phẩm</th>
+                    <th class="py-2 px-2 text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="histTableBody">
+                  ${buildHistoryRowsHtml(defaultName)}
+                </tbody>
+              </table>
+            </div>
+            <p class="text-[11px] text-amber-200">
+              * Bấm nút <b>Sửa</b> ở ngày bất kỳ để nạp dữ liệu cũ xuống khung nhập liệu phía dưới và cập nhật lại.
+            </p>
+          </div>
+        `,
+        showConfirmButton: false,
+        showCancelButton: true,
+        cancelButtonText: 'Đóng lại',
+        cancelButtonColor: '#334155',
+        background: '#111827',
+        color: '#ffffff',
+        width: '600px'
+      });
+    }
+
+    function onHistoryStaffChange() {
+      const selected = document.getElementById('histStaffSelect').value;
+      document.getElementById('histTableBody').innerHTML = buildHistoryRowsHtml(selected);
+    }
+
+    function loadDayToEdit(staffName, dayNum) {
+      Swal.close();
+      document.getElementById('staffSelect').value = staffName;
+      document.getElementById('daySelect').value = dayNum;
+      localStorage.setItem('7266_my_name', staffName);
+      onStaffOrDayChange();
+
+      const person = (APP_DATA.weeklyList || []).find(x => x.name === staffName);
+      const rec = (person && person.dailyHistory && person.dailyHistory[dayNum]) ? person.dailyHistory[dayNum] : {};
+      document.getElementById('inputQT').value = rec.qt !== null && rec.qt !== undefined ? rec.qt : '';
+      document.getElementById('inputChot').value = rec.chot !== null && rec.chot !== undefined ? rec.chot : '';
+      document.getElementById('inputProd').value = rec.prod !== null && rec.prod !== undefined ? rec.prod : '';
+
+      const sec = document.getElementById('nhapLieuSection');
+      sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* =========================================================================
+       QUẢN TRỊ VIÊN (ADMIN) ĐĂNG NHẬP CHỈNH SỬA TOÀN BỘ NỘI DUNG WEB KHÔNG CẦN CODE
+       ========================================================================= */
+    async function openAdminModal() {
+      if (!ADMIN_PASS_SESSION) {
+        const { value: passInput } = await Swal.fire({
+          title: '<span class="text-rose-300 text-base font-extrabold"><i class="fa-solid fa-shield-halved mr-1.5"></i>Đăng Nhập Quản Trị Viên (Admin)</span>',
+          input: 'password',
+          inputLabel: 'Nhập mật khẩu Quản Trị để chỉnh sửa nội dung trang web',
+          inputPlaceholder: 'Mặc định ban đầu: 7266@Admin',
+          showCancelButton: true,
+          confirmButtonText: 'Đăng nhập',
+          cancelButtonText: 'Hủy',
+          confirmButtonColor: '#e11d48',
+          cancelButtonColor: '#334155',
+          background: '#111827',
+          color: '#ffffff'
+        });
+        if (!passInput) return;
+
+        Swal.fire({ title: 'Đang xác thực Admin...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#111827', color: '#fff' });
+        try {
+          await callApiPost({ action: 'adminLogin', password: passInput });
+          ADMIN_PASS_SESSION = passInput;
+          sessionStorage.setItem('7266_admin_pass', passInput);
+        } catch (err) {
+          Swal.fire({ icon: 'error', title: 'Từ chối truy cập', text: err.message, background: '#111827', color: '#fff' });
+          return;
+        }
+      }
+
+      const cfg = APP_DATA.uiConfig || {};
+      const quotesText = (cfg.quotes || []).join('
+');
+      const prodsText = (cfg.quickProducts || []).join(', ');
+
+      const { value: formValues } = await Swal.fire({
+        title: '<span class="text-[#FFF200] text-base font-extrabold"><i class="fa-solid fa-sliders mr-1.5"></i>Quản Trị Nội Dung Trang Truyền Thông</span>',
+        html: `
+          <div class="text-left space-y-2.5 text-xs max-h-[65vh] overflow-y-auto pr-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold text-amber-200 block mb-1">Tiêu đề chính trang web:</label>
+                <input id="admTitle" type="text" value="${(cfg.title || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-white">
+              </div>
+              <div>
+                <label class="font-bold text-amber-200 block mb-1">Giờ chốt hạn hàng ngày (0-23h):</label>
+                <input id="admDeadline" type="number" min="0" max="23" value="${cfg.deadlineHour || 20}" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-white">
+              </div>
+            </div>
+            <div>
+              <label class="font-bold text-amber-200 block mb-1">Dòng phụ dưới tiêu đề:</label>
+              <input id="admSubtitle" type="text" value="${(cfg.subtitle || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-white">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div>
+                <label class="font-bold text-sky-300 block mb-1">Tên mục nhập 1:</label>
+                <input id="admLbl1" type="text" value="${(cfg.label1 || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-white">
+              </div>
+              <div>
+                <label class="font-bold text-emerald-300 block mb-1">Tên mục nhập 2:</label>
+                <input id="admLbl2" type="text" value="${(cfg.label2 || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-white">
+              </div>
+              <div>
+                <label class="font-bold text-amber-300 block mb-1">Tên mục nhập 3:</label>
+                <input id="admLbl3" type="text" value="${(cfg.label3 || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-white">
+              </div>
+            </div>
+            <div>
+              <label class="font-bold text-sky-300 block mb-1">Chú thích hướng dẫn mục 1:</label>
+              <input id="admDesc1" type="text" value="${(cfg.desc1 || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-white">
+            </div>
+            <div>
+              <label class="font-bold text-emerald-300 block mb-1">Chú thích hướng dẫn mục 2:</label>
+              <input id="admDesc2" type="text" value="${(cfg.desc2 || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-white">
+            </div>
+            <div>
+              <label class="font-bold text-amber-200 block mb-1">Danh sách nút chọn nhanh Sản phẩm (cách nhau dấu phẩy):</label>
+              <input id="admProds" type="text" value="${prodsText.replace(/"/g, '&quot;')}" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-white">
+            </div>
+            <div>
+              <label class="font-bold text-amber-200 block mb-1">Danh sách câu nói truyền cảm hứng (mỗi câu 1 dòng):</label>
+              <textarea id="admQuotes" rows="4" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-white">${quotesText}</textarea>
+            </div>
+            <div class="pt-2 border-t border-slate-700">
+              <label class="font-bold text-rose-300 block mb-1">Đổi mật khẩu Admin mới (để trống nếu giữ nguyên):</label>
+              <input id="admNewPass" type="text" placeholder="Tối thiểu 4 ký tự" class="w-full bg-slate-900 border border-rose-500/50 rounded-lg px-2.5 py-1.5 text-white">
+            </div>
+          </div>
+        `,
+        showCancelButton: true,
+        showDenyButton: true,
+        confirmButtonText: '<i class="fa-solid fa-floppy-disk mr-1"></i> Lưu thay đổi',
+        denyButtonText: 'Đăng xuất Admin',
+        cancelButtonText: 'Đóng',
+        confirmButtonColor: '#f59e0b',
+        denyButtonColor: '#dc2626',
+        cancelButtonColor: '#334155',
+        background: '#111827',
+        color: '#ffffff',
+        width: '640px',
+        preConfirm: () => {
+          return {
+            newPassword: document.getElementById('admNewPass').value.trim(),
+            tt: {
+              title: document.getElementById('admTitle').value.trim(),
+              subtitle: document.getElementById('admSubtitle').value.trim(),
+              deadlineHour: Number(document.getElementById('admDeadline').value) || 20,
+              label1: document.getElementById('admLbl1').value.trim(),
+              desc1: document.getElementById('admDesc1').value.trim(),
+              label2: document.getElementById('admLbl2').value.trim(),
+              desc2: document.getElementById('admDesc2').value.trim(),
+              label3: document.getElementById('admLbl3').value.trim(),
+              quickProducts: document.getElementById('admProds').value.split(',').map(s => s.trim()).filter(Boolean),
+              quotes: document.getElementById('admQuotes').value.split('
+').map(s => s.trim()).filter(Boolean)
+            }
+          };
+        }
+      });
+
+      if (formValues === undefined) return;
+      if (formValues === false) {
+        ADMIN_PASS_SESSION = '';
+        sessionStorage.removeItem('7266_admin_pass');
+        Swal.fire({ icon: 'info', title: 'Đã đăng xuất Admin', timer: 1000, showConfirmButton: false, background: '#111827', color: '#fff' });
+        return;
+      }
+
+      Swal.fire({ title: 'Đang lưu cấu hình quản trị...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#111827', color: '#fff' });
+      try {
+        const res = await callApiPost({
+          action: 'saveAdminConfig',
+          password: ADMIN_PASS_SESSION,
+          targetPage: 'tt',
+          configPayload: formValues
+        });
+        if (formValues.newPassword && formValues.newPassword.length >= 4) {
+          ADMIN_PASS_SESSION = formValues.newPassword;
+          sessionStorage.setItem('7266_admin_pass', ADMIN_PASS_SESSION);
+        }
+        APP_DATA = res.data;
+        applyUiConfig();
+        renderAllBoards();
+        Swal.fire({ icon: 'success', title: 'Đã cập nhật nội dung toàn hệ thống!', timer: 1300, showConfirmButton: false, background: '#111827', color: '#fff' });
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Lỗi lưu cấu hình', text: err.message, background: '#111827', color: '#fff' });
+      }
+    }
+
+    function openFeedbackModal() {
+      const currentName = document.getElementById('staffSelect').value || '';
+      Swal.fire({
+        title: '<span class="text-[#FFF200] text-base sm:text-lg font-extrabold"><i class="fa-solid fa-comment-dots mr-1.5"></i>Góp Ý Xây Dựng Web 7266</span>',
+        html: `
+          <div class="text-left space-y-2.5 mt-1">
+            <p class="text-xs text-slate-200 leading-relaxed">
+              Cảm ơn Chiến Binh đã đồng hành! Mọi ý kiến đóng góp của bạn đều được trân trọng lắng nghe để giúp trang web ngày càng trực quan, mượt mà và thuận tiện hơn.
+            </p>
+            <div>
+              <label class="block text-[11px] font-bold text-amber-200 mb-1">Tên Chiến Binh (không bắt buộc):</label>
+              <input id="fbSenderInput" type="text" value="${currentName}" placeholder="Nhập tên hoặc để trống nếu muốn ẩn danh"
+                class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:border-[#FFF200] focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-amber-200 mb-1">Nội dung góp ý cải thiện web <span class="text-rose-400">*</span>:</label>
+              <textarea id="fbContentInput" rows="4" placeholder="Ví dụ: Nút bấm cần to hơn, bổ sung tính năng xem nhanh, bố cục chỗ nào chưa thuận tay..."
+                class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:border-[#FFF200] focus:outline-none"></textarea>
+            </div>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: '<i class="fa-solid fa-paper-plane mr-1"></i> Gửi góp ý',
+        cancelButtonText: 'Đóng',
+        confirmButtonColor: '#f59e0b',
+        cancelButtonColor: '#334155',
+        background: '#111827',
+        color: '#ffffff',
+        preConfirm: () => {
+          const sender = document.getElementById('fbSenderInput').value.trim();
+          const content = document.getElementById('fbContentInput').value.trim();
+          if (content.length < 3) {
+            Swal.showValidationMessage('Vui lòng nhập nội dung góp ý trước khi gửi nha!');
+            return false;
+          }
+          return { sender, content };
+        }
+      }).then(async (result) => {
+        if (result.isConfirmed && result.value) {
+          Swal.fire({ title: 'Đang gửi lời góp ý...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#111827', color: '#fff' });
+          try {
+            await callApiPost({
+              action: 'submitFeedback',
+              sourcePage: 'Truyền Thông & Chốt Đơn',
+              senderName: result.value.sender,
+              feedbackText: result.value.content
+            });
+            Swal.fire({
+              icon: 'success',
+              title: 'Trân trọng cảm ơn Chiến Binh!',
+              text: 'Góp ý của bạn đã được ghi nhận cẩn thận để nâng cấp trang web ngày càng tốt hơn.',
+              confirmButtonColor: '#f59e0b',
+              background: '#111827',
+              color: '#fff'
+            });
+          } catch (err) {
+            Swal.fire({ icon: 'error', title: 'Không gửi được góp ý', text: err.message, background: '#111827', color: '#fff' });
+          }
+        }
+      });
+    }
+
+    async function refreshBoard(showLoader) {
+      if (showLoader) {
+        nextQuote();
+        Swal.fire({ title: 'Đang tải bảng mới nhất...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#111827', color: '#fff' });
+      }
+      try {
+        const data = await callApiGet('getTT');
+        APP_DATA = data;
+        applyUiConfig();
+        initDropdowns();
+        renderAllBoards();
+        if (APP_DATA.sheetUrl) {
+          document.getElementById('directSheetLink').href = APP_DATA.sheetUrl;
+        }
+        if (showLoader) Swal.close();
+      } catch (err) {
+        if (showLoader) {
+          Swal.fire({ icon: 'error', title: 'Lỗi kết nối dữ liệu', text: err.message, background: '#111827', color: '#fff' });
+        }
+      }
+    }
+  </script>
+</body>
+</html>
